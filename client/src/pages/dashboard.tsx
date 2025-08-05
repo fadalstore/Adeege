@@ -8,12 +8,14 @@ import { Store, Plus, Package, ShoppingCart, TrendingUp } from "lucide-react";
 import Navbar from "@/components/layout/navbar";
 import StoreStats from "@/components/dashboard/store-stats";
 import ProductForm from "@/components/dashboard/product-form";
+import BulkProductImporter from "@/components/dashboard/bulk-product-importer";
 import type { Store as StoreType } from "@/../../shared/schema";
 
 export default function Dashboard() {
   const [, navigate] = useLocation();
   const { user, isAuthenticated } = useAuthStore();
   const [showProductForm, setShowProductForm] = useState(false);
+  const [showBulkImporter, setShowBulkImporter] = useState(false);
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -135,6 +137,14 @@ export default function Dashboard() {
                       <Plus className="mr-2 h-4 w-4" />
                       Add New Product
                     </Button>
+                    <Button
+                      className="w-full justify-start"
+                      variant="outline"
+                      onClick={() => setShowBulkImporter(true)}
+                    >
+                      <Package className="mr-2 h-4 w-4" />
+                      Import Sample Products
+                    </Button>
                     <Button className="w-full justify-start" variant="outline">
                       <ShoppingCart className="mr-2 h-4 w-4" />
                       View Orders
@@ -152,6 +162,13 @@ export default function Dashboard() {
               <ProductForm
                 storeId={storesArray[0]?.id}
                 onClose={() => setShowProductForm(false)}
+              />
+            )}
+
+            {showBulkImporter && (
+              <BulkProductImporter
+                storeId={storesArray[0]?.id}
+                onClose={() => setShowBulkImporter(false)}
               />
             )}
           </div>

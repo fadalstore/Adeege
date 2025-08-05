@@ -110,9 +110,9 @@ export default function Store() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex items-center justify-between mb-8">
           <h2 className="text-2xl font-bold text-neutral-900">Products</h2>
-          <Button variant="outline" size="sm">
+          <Button variant="outline" size="sm" onClick={() => window.open('/cart', '_blank')}>
             <ShoppingCart className="w-4 h-4 mr-2" />
-            View Cart
+            Cart-ka eeg
           </Button>
         </div>
 
@@ -139,11 +139,17 @@ export default function Store() {
             <CardContent>
               <ShoppingCart className="mx-auto h-16 w-16 text-neutral-400 mb-4" />
               <h3 className="text-xl font-semibold text-neutral-900 mb-2">
-                No products yet
+                Weli ma jiraan products
               </h3>
-              <p className="text-neutral-600">
-                This store hasn't added any products yet. Check back later!
+              <p className="text-neutral-600 mb-4">
+                Dukaankan weli ma darin products. Dashboard-ka u tag si aad products ugu darto.
               </p>
+              <Button 
+                onClick={() => window.open('/dashboard', '_blank')}
+                className="mt-2"
+              >
+                Dashboard-ka u tag
+              </Button>
             </CardContent>
           </Card>
         )}

@@ -57,7 +57,28 @@ export default function Dashboard() {
               </Card>
             ))}
           </div>
-        ) : hasStores ? (
+        ) : !hasStores ? (
+          <Card className="text-center py-12">
+            <CardContent>
+              <Store className="mx-auto h-16 w-16 text-neutral-400 mb-4" />
+              <h2 className="text-2xl font-bold text-neutral-900 mb-2">
+                Create Your First Store
+              </h2>
+              <p className="text-neutral-600 mb-6 max-w-md mx-auto">
+                Start your e-commerce journey by creating your online store. 
+                You can sell products to customers in Somaliland and worldwide.
+              </p>
+              <Button 
+                size="lg"
+                onClick={() => navigate("/store/create")}
+                className="mx-auto"
+              >
+                <Plus className="mr-2 h-5 w-5" />
+                Create Your Store
+              </Button>
+            </CardContent>
+          </Card>
+        ) : (
           <div className="space-y-8">
             <StoreStats stores={storesArray} />
             
@@ -134,22 +155,6 @@ export default function Dashboard() {
               />
             )}
           </div>
-        ) : (
-          <Card className="text-center py-12">
-            <CardContent>
-              <Store className="mx-auto h-16 w-16 text-neutral-400 mb-4" />
-              <h3 className="text-xl font-semibold text-neutral-900 mb-2">
-                No stores yet
-              </h3>
-              <p className="text-neutral-600 mb-6">
-                Create your first store to start selling online.
-              </p>
-              <Button onClick={() => navigate("/store/create")}>
-                <Plus className="mr-2 h-4 w-4" />
-                Create Your First Store
-              </Button>
-            </CardContent>
-          </Card>
         )}
       </div>
     </div>

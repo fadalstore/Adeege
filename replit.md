@@ -5,6 +5,8 @@ This is a modern e-commerce platform called "Take.so" specifically designed for 
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
+Primary language: Somali (Af-Soomaali) - User communicates in Somali and prefers responses in Somali.
+Platform focus: E-commerce platform for Somaliland market with global payment integration.
 
 # System Architecture
 

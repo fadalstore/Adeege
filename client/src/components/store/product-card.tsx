@@ -6,15 +6,18 @@ import { useToast } from "@/hooks/use-toast";
 import { useCartStore } from "@/lib/cart";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { ShoppingCart, Eye } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { Link } from "wouter";
 import type { Product } from "@shared/schema";
 
 interface ProductCardProps {
   product: Product;
   storeSlug?: string;
+  storeName?: string;
+  whatsappNumber?: string;
 }
 
-export default function ProductCard({ product, storeSlug }: ProductCardProps) {
+export default function ProductCard({ product, storeSlug, storeName, whatsappNumber }: ProductCardProps) {
   const { toast } = useToast();
   const { sessionId, incrementItemCount } = useCartStore();
 
@@ -49,6 +52,30 @@ export default function ProductCard({ product, storeSlug }: ProductCardProps) {
       quantity: 1,
       sessionId,
     });
+  };
+
+  const handleWhatsAppOrder = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    if (!whatsappNumber) return;
+    
+    const productDetails = `🛒 *Order Request - ${storeName || 'Store'}*\n\n` +
+      `📦 *Product:* ${product.name}\n` +
+      `💰 *Price:* $${product.price}\n` +
+      `${product.description ? `📝 *Description:* ${product.description}\n` : ''}` +
+      `${product.category ? `🏷️ *Category:* ${product.category}\n` : ''}\n` +
+      `---\n\n` +
+      `Salaam! Waxaan doonayaa inaan order ka sameeyo product-kan kor ku xusan.\n\n` +
+      `Fadlan ii sheeg:\n` +
+      `✅ Ma jira stock-ka?\n` +
+      `✅ Goorma ayaan heli karaa?\n` +
+      `✅ Sida lacag bixinta ah?\n` +
+      `✅ Delivery/pickup option-ka?\n\n` +
+      `Mahadsanid! 🙏`;
+
+    const encodedMessage = encodeURIComponent(productDetails);
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
   };
 
   const isOutOfStock = product.stockQuantity !== undefined && product.stockQuantity !== null && product.stockQuantity <= 0;
@@ -86,21 +113,33 @@ export default function ProductCard({ product, storeSlug }: ProductCardProps) {
 
         {/* Quick Action Buttons */}
         <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
-          <div className="flex gap-2">
-            <Link href={`/product/${product.id}`}>
-              <Button size="sm" variant="secondary">
-                <Eye className="w-4 h-4 mr-1" />
-                View
+          <div className="flex flex-col gap-2">
+            <div className="flex gap-2">
+              <Link href={`/product/${product.id}`}>
+                <Button size="sm" variant="secondary">
+                  <Eye className="w-4 h-4 mr-1" />
+                  View
+                </Button>
+              </Link>
+              <Button
+                size="sm"
+                onClick={handleAddToCart}
+                disabled={addToCartMutation.isPending || isOutOfStock}
+              >
+                <ShoppingCart className="w-4 h-4 mr-1" />
+                {addToCartMutation.isPending ? "Adding..." : "Add"}
               </Button>
-            </Link>
-            <Button
-              size="sm"
-              onClick={handleAddToCart}
-              disabled={addToCartMutation.isPending || isOutOfStock}
-            >
-              <ShoppingCart className="w-4 h-4 mr-1" />
-              {addToCartMutation.isPending ? "Adding..." : "Add"}
-            </Button>
+            </div>
+            {whatsappNumber && (
+              <Button
+                size="sm"
+                onClick={handleWhatsAppOrder}
+                className="bg-green-500 hover:bg-green-600 text-white w-full"
+              >
+                <FaWhatsapp className="w-4 h-4 mr-1" />
+                WhatsApp-ka Order
+              </Button>
+            )}
           </div>
         </div>
       </div>

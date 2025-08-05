@@ -101,7 +101,7 @@ export class MemStorage implements IStorage {
       coverImage: insertStore.coverImage || null,
       theme: insertStore.theme || "default",
       isActive: insertStore.isActive !== undefined ? insertStore.isActive : true,
-      whatsappNumber: insertStore.whatsappNumber || null,
+      whatsappNumber: insertStore.whatsappNumber || "252612345678",
       address: insertStore.address || null,
       city: insertStore.city || null,
       country: insertStore.country || "Somaliland",

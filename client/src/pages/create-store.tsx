@@ -187,6 +187,20 @@ export default function CreateStore() {
                     placeholder="Hargeisa"
                   />
                 </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="whatsappNumber">WhatsApp Number (Lambarka WhatsApp)</Label>
+                  <Input
+                    id="whatsappNumber"
+                    name="whatsappNumber"
+                    value={formData.whatsappNumber || ''}
+                    onChange={handleInputChange}
+                    placeholder="252xxxxxxxx"
+                  />
+                  <p className="text-sm text-neutral-600">
+                    Geli lambarka WhatsApp-ka si macaamiishu kugula xidhiidhi karaan
+                  </p>
+                </div>
               </div>
 
               <div className="space-y-2">

@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import ProductCard from "@/components/store/product-card";
+import WhatsAppOrderGuide from "@/components/store/whatsapp-order-guide";
 import { ShoppingCart, Phone, MapPin } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import type { Store, Product } from "@/../../shared/schema";
@@ -46,7 +47,11 @@ export default function Store() {
 
   const handleWhatsAppOrder = () => {
     if (store.whatsappNumber) {
-      const message = encodeURIComponent(`Hi! I'd like to make an order from ${store.name}`);
+      const message = encodeURIComponent(
+        `Salaam! Waxaan doonayaa inaan order ka sameeyo dukaanka *${store.name}*\n\n` +
+        `Fadlan ii soo dir liiska products-ka ama ii sheeg waxa aad hayso.\n\n` +
+        `Mahadsanid! 🛒`
+      );
       window.open(`https://wa.me/${store.whatsappNumber}?text=${message}`, '_blank');
     }
   };
@@ -86,7 +91,7 @@ export default function Store() {
                     onClick={handleWhatsAppOrder}
                   >
                     <FaWhatsapp className="w-4 h-4 mr-2" />
-                    Order via WhatsApp
+                    WhatsApp-ka ku order garee
                   </Button>
                 )}
               </div>
@@ -108,8 +113,16 @@ export default function Store() {
 
       {/* Products Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* WhatsApp Order Guide */}
+        {store.whatsappNumber && (
+          <WhatsAppOrderGuide 
+            storeName={store.name}
+            whatsappNumber={store.whatsappNumber}
+          />
+        )}
+
         <div className="flex items-center justify-between mb-8">
-          <h2 className="text-2xl font-bold text-neutral-900">Products</h2>
+          <h2 className="text-2xl font-bold text-neutral-900">Products-yada</h2>
           <Button variant="outline" size="sm" onClick={() => window.open('/cart', '_blank')}>
             <ShoppingCart className="w-4 h-4 mr-2" />
             Cart-ka eeg
@@ -131,7 +144,13 @@ export default function Store() {
         ) : products && products.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {products.map((product: any) => (
-              <ProductCard key={product.id} product={product} storeSlug={slug} />
+              <ProductCard 
+                key={product.id} 
+                product={product} 
+                storeSlug={slug}
+                storeName={store.name}
+                whatsappNumber={store.whatsappNumber}
+              />
             ))}
           </div>
         ) : (
